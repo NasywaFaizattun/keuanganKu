@@ -7,12 +7,6 @@
     @endif
 
     <h3 class="fw-bold mb-4 text-center text-primary">Daftar Tabungan Pengguna</h3>
-    <form action="{{ route('admin.tabungan.index') }}" method="GET" class="mb-3">
-        <div class="input-group">
-            <input type="text" name="search_user" class="form-control me-2" placeholder="Cari user..." value="{{ request('search_user') }}">
-            <button type="submit" class="btn btn-primary">Cari</button>
-        </div>
-    </form>
     <div class="card shadow-sm border-0 p-4" style="border-radius: 16px; background: #ffffff;">
 
         <div class="d-flex justify-content-start mb-4">

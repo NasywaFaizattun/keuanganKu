@@ -49,7 +49,7 @@ class User extends Authenticatable
 
     public function incomes()
     {
-    return $this->hasMany(Income::class, 'user_id');
+        return $this->hasMany(Income::class, 'user_id');
     }
 
     public function expens()

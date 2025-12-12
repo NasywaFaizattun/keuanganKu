@@ -8,12 +8,6 @@
     @endif
 
     <h3 class="mb-4 text-center fw-bold text-primary">Pengeluaran</h3>
-    <form action="{{ route('admin.pengeluaran.index2') }}" method="GET" class="mb-3">
-        <div class="input-group">
-            <input type="text" name="search_user" class="form-control me-2" placeholder="Cari user..." value="{{ request('search_user') }}">
-            <button type="submit" class="btn btn-primary ">Cari</button>
-        </div>
-    </form>
 
     <div class="card shadow-sm border-0"
          style="border-radius: 16px; overflow: hidden; background: #ffffff;">

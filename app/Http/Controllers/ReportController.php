@@ -33,9 +33,6 @@ class ReportController extends Controller
         $search = $request->input('search_user');
 
         $users = \App\Models\User::with(['incomes', 'expens'])
-            ->when($search, function ($query, $search) {
-                $query->where('name', 'LIKE', "%{$search}%");
-            })
             ->where(function ($q) {
                 $q->has('incomes')->orHas('expens');
             })
@@ -112,6 +109,4 @@ class ReportController extends Controller
         $fileName = 'laporan-keuangan.xlsx';
         return Excel::download(new IncomeExport, $fileName);
     }
-
-
 }

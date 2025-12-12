@@ -8,12 +8,6 @@
     @endif
 
     <h3 class="fw-bold text-center mb-4 text-primary">Pemasukan</h3>
-    <form action="{{ route('admin.pemasukan.index2') }}" method="GET" class="mb-3">
-        <div class="input-group">
-            <input type="text" name="search_user" class="form-control me-2" placeholder="Cari user..." value="{{ request('search_user') }}">
-            <button type="submit" class="btn btn-primary">Cari</button>
-        </div>
-    </form>
 
     <div class="card border-0 shadow-sm"
          style="border-radius: 16px; background: #ffffff;">
@@ -23,6 +17,9 @@
                 <div>
                     <a href="{{ route('admin.pemasukan.export') }}" class="btn btn-primary me-2 shadow-sm">
                         <i class="bi bi-download"></i> Export
+                    </a>
+                    <a href="{{ route('admin.pemasukan.income_export.pdf') }}" class="btn btn-primary me-2 shadow-sm">
+                        <i class="bi bi-download"></i> PDF
                     </a>
                     <a href="{{ route('admin.pemasukan.trash') }}" class="btn btn-secondary shadow-sm">
                         <i class="bi bi-trash3"></i> Data Sampah

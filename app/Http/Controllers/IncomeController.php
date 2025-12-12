@@ -6,6 +6,8 @@ use App\Models\Income;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\IncomeExport;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
 
 class IncomeController extends Controller
 {
@@ -21,15 +23,7 @@ class IncomeController extends Controller
     public function index2(Request $request)
     {
         $search = $request->input('search_user');
-
         $incomes = Income::with('user');
-
-        if ($search) {
-            $incomes = $incomes->whereHas('user', function($q) use ($search) {
-                $q->where('name', 'LIKE', "%{$search}%");
-            });
-        }
-
         $incomes = $incomes->latest()->get();
 
         return view('admin.pemasukan.index', compact('incomes', 'search'));
@@ -121,8 +115,6 @@ class IncomeController extends Controller
         return redirect()->route('pemasukan.index')->with('success', 'Pemasukan berhasil diperbarui.');
     }
 
-
-
     /**
      * Remove the specified resource from storage.
      */
@@ -170,5 +162,39 @@ class IncomeController extends Controller
     {
         $fileName = 'data-pemasukan.xlsx';
         return Excel::download(new IncomeExport, $fileName);
+    }
+
+    public function exportIncomePdf()
+    {
+        $incomes = Income::with('user')->get();
+        $pdf = Pdf::loadView('admin.pemasukan.export', compact('incomes'));
+        return $pdf->download('Incomes.pdf');
+    }
+
+    public function dataIncomeChart()
+    {
+        $months = collect();
+        for ($i = 11; $i >= 0; $i--) {
+            $months->push(now()->subMonths($i)->format('Y-m'));
+        }
+
+        $incomes = Income::whereBetween('created_at', [now()->subMonths(11)->startOfMonth(), now()->endOfMonth()])
+            ->get()
+            ->groupBy(function($item) {
+                return Carbon::parse($item->created_at)->format('Y-m');
+            });
+
+        $labels = [];
+        $data = [];
+
+        foreach ($months as $month) {
+            $labels[] = Carbon::parse($month . '-01')->format('M Y');
+            $data[] = isset($incomes[$month]) ? count($incomes[$month]) : 0;
+        }
+
+        return response()->json([
+            'labels' => $labels,
+            'data' => $data
+        ]);
     }
 }

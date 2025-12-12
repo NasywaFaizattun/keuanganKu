@@ -10,7 +10,7 @@
     <div class="d-flex justify-content-between align-items-center mb-4 mt-2">
         <h4 class="fw-bold text-primary mb-0">Daftar Pemasukan</h4>
         <a href="{{ route('pemasukan.create') }}" class="btn btn-primary shadow-sm rounded-pill px-">
-            + Tambah Pemasukan
+            Tambah Pemasukan
         </a>
     </div>
 

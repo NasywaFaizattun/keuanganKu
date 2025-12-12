@@ -6,6 +6,7 @@ use App\Models\Expen;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\ExpenExport;
+use Carbon\Carbon;
 
 class ExpenController extends Controller
 {
@@ -23,12 +24,6 @@ class ExpenController extends Controller
         $search = $request->input('search_user');
 
         $expens = Expen::with('user');
-
-        if ($search) {
-            $expens = $expens->whereHas('user', function($q) use ($search) {
-                $q->where('name', 'LIKE', "%{$search}%");
-            });
-        }
 
         $expens = $expens->latest()->get();
 
@@ -147,4 +142,5 @@ class ExpenController extends Controller
         $expen->forceDelete();
         return redirect()->back()->with('success', 'Berhasil menghapus seutuhnya!');
     }
+
 }

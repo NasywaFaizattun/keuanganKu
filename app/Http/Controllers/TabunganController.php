@@ -31,12 +31,6 @@ class TabunganController extends Controller
 
         $tabungans = Tabungan::with(['user', 'records']);
 
-        if ($search) {
-            $tabungans = $tabungans->whereHas('user', function($q) use ($search) {
-                $q->where('name', 'LIKE', "%{$search}%");
-            });
-        }
-
         $tabungans = $tabungans->latest()->get();
 
         return view('admin.tabungan.index', compact('tabungans', 'search'));
