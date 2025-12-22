@@ -75,7 +75,7 @@
 
             <button type="submit" class="btn btn-primary w-100 mb-3">Sign Up</button>
             <div class="text-center">
-                <a href="{{ route('landing') }}" class="text-decoration-none text-muted">← Kembali ke Beranda</a>
+                <a href="{{ route('landing') }}" class="text-decoration-none text-muted">← Kembali</a>
             </div>
         </form>
     </div>
