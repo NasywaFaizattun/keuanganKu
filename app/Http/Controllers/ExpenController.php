@@ -59,6 +59,32 @@ class ExpenController extends Controller
 
         $expen->save();
         return redirect()->route('pengeluaran.index')->with('success', 'Pengeluaran berhasil ditambahkan.');
+
+        // $userId = auth()->id();
+
+        // $request->validate([
+        //     'amount' => 'required|numeric|min:1',
+        //     'description' => 'nullable|string|max:255',
+        //     'date' => 'required|date',
+        // ]);
+
+        // $pemasukan = Income::where('user_id', $userId)->sum('amount');
+        // $pengeluaran = Expen::where('user_id', $userId)->sum('amount');
+        // $saldo = $pemasukan - $pengeluaran;
+
+        // if ($request->amount > $saldo) {
+        //     return redirect()->back()->with('error', 'Saldo tidak cukup untuk pengeluaran ini!');
+        // }
+
+        // Expen::create([
+        //     'user_id' => $userId,
+        //     'amount' => $request->amount,
+        //     'description' => $request->description,
+        //     'date' => $request->date,
+        // ]);
+
+        // return redirect()->back()->with('success', 'Pengeluaran berhasil ditambahkan!');
+
     }
 
     /**

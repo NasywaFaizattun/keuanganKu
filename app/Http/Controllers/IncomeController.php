@@ -171,30 +171,4 @@ class IncomeController extends Controller
         return $pdf->download('Incomes.pdf');
     }
 
-    public function dataIncomeChart()
-    {
-        $months = collect();
-        for ($i = 11; $i >= 0; $i--) {
-            $months->push(now()->subMonths($i)->format('Y-m'));
-        }
-
-        $incomes = Income::whereBetween('created_at', [now()->subMonths(11)->startOfMonth(), now()->endOfMonth()])
-            ->get()
-            ->groupBy(function($item) {
-                return Carbon::parse($item->created_at)->format('Y-m');
-            });
-
-        $labels = [];
-        $data = [];
-
-        foreach ($months as $month) {
-            $labels[] = Carbon::parse($month . '-01')->format('M Y');
-            $data[] = isset($incomes[$month]) ? count($incomes[$month]) : 0;
-        }
-
-        return response()->json([
-            'labels' => $labels,
-            'data' => $data
-        ]);
-    }
 }

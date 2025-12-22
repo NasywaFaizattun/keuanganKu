@@ -3,6 +3,20 @@
 @section('content')
     <div class="container py-4" style="max-width: 1200px;">
 
+        @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
+        @if(session('error'))
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                {{ session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
         <h3 class="fw-bold mb-4 text-primary">Laporan Keuangan</h3>
 
         <div class="row g-3 mb-4">
@@ -76,7 +90,7 @@
                     </div>
                 </div>
             </div>
-            
+
 
             <div class="col-md-6">
                 <div class="card shadow-sm border-0 rounded-2">

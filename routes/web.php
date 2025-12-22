@@ -56,7 +56,6 @@ Route::middleware(IsAdmin::class)->prefix('/admin')->name('admin.')->group(funct
     Route::get('/dashboard', [UserController::class, 'index'])->name('dashboard');
 
     Route::prefix('/pemasukan')->name('pemasukan.')->group(function(){
-        Route::get('/chart-income', [IncomeController::class, 'dataIncomeChart'])->name('chart.income');
         Route::get('/index', [IncomeController::class, 'index2'])->name('index2');
         Route::delete('/delete/{id}', [IncomeController::class, 'destroyAdmin'])->name('delete');
         Route::get('/export', [IncomeController::class, 'exportExcel'])->name('export');
@@ -73,6 +72,7 @@ Route::middleware(IsAdmin::class)->prefix('/admin')->name('admin.')->group(funct
         Route::get('/trash', [ExpenController::class, 'trash'])->name('trash');
         Route::patch('/restore/{id}', [ExpenController::class, 'restore'])->name('restore');
         Route::delete('/delete-permanent/{id}', [ExpenController::class, 'deletePermanent'])->name('delete_permanent');
+        Route::post('/pengeluaran', [ExpenController::class, 'store'])->name('pengeluaran.store');
     });
 
     Route::get('/laporan', [ReportController::class, 'index2'])->name('laporan.index');
